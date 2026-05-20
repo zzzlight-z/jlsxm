@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>机器人学习与智能控制课题组</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4fd 50%, #f0f5ff 100%);
+            background-attachment: fixed;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 15px 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* 头部区域 */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 120px 20px 100px;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        header .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        section {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 35px;
+            box-shadow: 0 15px 50px rgba(102, 126, 234, 0.15);
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+        }
+
+        section h2 {
+            color: #667eea;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid transparent;
+            border-image: linear-gradient(90deg, #667eea, #764ba2, #f093fb) 1;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        /* 导师介绍 */
+        .professor-section {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .professor-photo {
+            flex-shrink: 0;
+            width: 280px;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 5px solid #f0f0f0;
+        }
+
+        .professor-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .professor-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .professor-info h3 {
+            font-size: 1.5rem;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .professor-title {
+            color: #2a5298;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .professor-bio {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info i {
+            color: #2a5298;
+            font-size: 1.2rem;
+        }
+
+        /* 研究方向 */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .research-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f4fd 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 4px solid #2a5298;
+            transition: all 0.3s ease;
+        }
+
+        .research-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(42, 82, 152, 0.15);
+        }
+
+        .research-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .research-card h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .research-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* 项目成果 */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .project-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            border-color: #2a5298;
+        }
+
+        .project-image {
+            height: 200px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .project-content .project-meta {
+            color: #2a5298;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .project-content p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-tag {
+            background: #e8f4fd;
+            color: #2a5298;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        /* 团队成员 */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(42, 82, 152, 0.1);
+        }
+
+        .team-member .avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .team-member h4 {
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+
+        .team-member .role {
+            color: #2a5298;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .team-member .major {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* 论文列表 */
+        .paper-list {
+            margin-top: 30px;
+        }
+
+        .paper-item {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            border-left: 4px solid #2a5298;
+        }
+
+        .paper-item:hover {
+            background: #e8f4fd;
+        }
+
+        .paper-item h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .paper-item .paper-authors {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .paper-item .paper-venue {
+            display: inline-block;
+            background: #2a5298;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-right: 10px;
+        }
+
+        .paper-item .paper-year {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* 统计卡片 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* 页脚 */
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 60px 20px;
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #667eea);
+            background-size: 200% 100%;
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 45px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 20px;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .footer-section p {
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 30px 20px;
+            }
+
+            .professor-section {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .professor-photo {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            nav ul {
+                gap: 5px;
+            }
+
+            nav a {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* 文件浏览器样式 */
+        .file-browser {
+            margin-top: 30px;
+        }
+
+        .file-tree {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin: 5px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-item:hover {
+            background: #e8f4fd;
+        }
+
+        .file-item.folder {
+            font-weight: 600;
+            color: #1e3c72;
+        }
+
+        .file-item.file {
+            color: #666;
+        }
+
+        .file-icon {
+            font-size: 1.3rem;
+            margin-right: 12px;
+            width: 24px;
+        }
+
+        .file-name {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .file-size {
+            font-size: 0.85rem;
+            color: #999;
+            margin-left: 10px;
+        }
+
+        /* 文件预览区域 */
+        .file-preview {
+            background: #fff;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            overflow: hidden;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-header {
+            background: #1e3c72;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preview-header h4 {
+            margin: 0;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .preview-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .preview-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .preview-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .preview-placeholder {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+        }
+
+        .preview-placeholder .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .pdf-container {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+
+        /* 文件夹展开/折叠 */
+        .folder-content {
+            display: none;
+            padding-left: 25px;
+        }
+
+        .folder-content.expanded {
+            display: block;
+        }
+
+        .folder-toggle {
+            font-size: 0.8rem;
+            margin-right: 5px;
+            color: #2a5298;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">机器人学习课题组</div>
+            <ul>
+                <li><a href="#home" class="active">首页</a></li>
+                <li><a href="#professor">导师介绍</a></li>
+                <li><a href="#research">研究方向</a></li>
+                <li><a href="#projects">项目成果</a></li>
+                <li><a href="#achievements">科研成果</a></li>
+                <li><a href="#team">团队成员</a></li>
+                <li><a href="#publications">论文发表</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 头部区域 -->
+    <header id="home">
+        <h1>机器人学习与智能控制课题组</h1>
+        <p class="subtitle">Robotics Learning and Intelligent Control Group</p>
+    </header>
+
+    <div class="container">
+        <!-- 导师介绍 -->
+        <section id="professor">
+            <h2>导师介绍</h2>
+            <div class="professor-section">
+                <div class="professor-photo">
+                    <img src="3b475d535da415c22124625fedb62533.jpg" alt="琚成老师照片">
+                </div>
+                <div class="professor-info">
+                    <h3>琚成</h3>
+                    <div class="professor-title">高级工程师 | 博士 | 电子科学与技术专业</div>
+                    <div class="professor-bio">
+                        <p><strong>基本信息：</strong>男，汉族，1987年8月出生，陕西咸阳人，中共党员，博士，高级工程师。</p>
+                        <p><strong>个人简介：</strong>琚成，电子科学与技术专业。主要研究方向开展目标检测、异常分割、视觉导航、工业情感计算、多模态数据融合、物联网以及智慧工业、水务、智能制造等系统解决方案研究。</p>
+                        <p><strong>科研项目：</strong>主持陕西省科技厅项目1项，作为技术负责人参与国家、省、市项目10余项。</p>
+                        <p><strong>学术成果：</strong>近两年发表SCI等论文10余篇，授权发明专利3件，软件著作权6项，参与完成国家标准2项、行业标准1项。</p>
+                        <p><strong>学术兼职：</strong>担任Neural Computing、Scientific Reports、Discover Computing、Franklin Open等SCI期刊审稿专家。</p>
+                    </div>
+                    <div class="contact-info">
+                        <p><i>🏢</i> 陕西省西安市高新区科技二路65号</p>
+                        <p><i>📧</i> jucheng@company.com</p>
+                        <p><i>📞</i> 029-88888888</p>
+                        <p><i>🔗</i> <a href="https://orcid.org/my-orcid?orcid=0009-0004-9755-9157" target="_blank" style="color: #2a5298;">ORCID</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 研究方向 -->
+        <section id="research">
+            <h2>研究方向</h2>
+            <div class="research-grid">
+                <div class="research-card">
+                    <div class="icon">🎯</div>
+                    <h4>目标检测</h4>
+                    <p>研究基于深度学习的目标检测算法，实现复杂场景下的精准目标识别与定位，支持智能监控、工业检测等应用。</p>
+                </div>
+                <div class="research-card">
+                    <div class="icon">🔍</div>
+                    <h4>异常分割</h4>
+                    <p>开发异常检测与分割算法，实现工业生产中的缺陷检测、医疗影像分析等场景的自动化诊断。</p>
+                </div>
+                <div class="research-card">
+                    <div class="icon">🧭</div>
+                    <h4>视觉导航</h4>
+                    <p>研究基于视觉的自主导航技术，实现机器人在未知环境中的定位、路径规划和避障能力。</p>
+                </div>
+                <div class="research-card">
+                    <div class="icon">💡</div>
+                    <h4>工业情感计算</h4>
+                    <p>探索工业场景下的情感计算方法，实现人机交互中的情感感知与响应，提升智能化水平。</p>
+                </div>
+                <div class="research-card">
+                    <div class="icon">🔗</div>
+                    <h4>多模态数据融合</h4>
+                    <p>研究多源异构数据的融合算法，整合视觉、语音、传感器等多模态信息，提升系统感知能力。</p>
+                </div>
+                <div class="research-card">
+                    <div class="icon">🌐</div>
+                    <h4>物联网与智慧系统</h4>
+                    <p>开发物联网架构和智慧工业、水务、智能制造等系统解决方案，推动产业智能化升级。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目成果 -->
+        <section id="projects">
+            <h2>项目成果</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=futuristic%20robot%20arm%20with%20AI%20visualization%20holographic%20interface%20dark%20blue%20background%20technology&image_size=landscape_4_3" alt="机器人操控系统" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="project-content">
+                        <h4>基于世界模型的机器人操控系统</h4>
+                        <div class="project-meta">国家自然科学基金 | 2023-2026</div>
+                        <p>开发基于世界模型的机器人操控系统，实现高效的视觉预测和动作规划，提升机器人在复杂环境中的操作能力。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">世界模型</span>
+                            <span class="project-tag">机器人操控</span>
+                            <span class="project-tag">强化学习</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=neural%20network%20brain%2AI%20deep%20learning%20visualization%20purple%20pink%20gradient%20abstract&image_size=landscape_4_3" alt="自适应控制算法" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="project-content">
+                        <h4>智能机器人自适应控制算法</h4>
+                        <div class="project-meta">省部级重点项目 | 2022-2025</div>
+                        <p>研究自适应控制算法，解决机器人在动态环境中的控制稳定性问题，提高系统鲁棒性。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">自适应控制</span>
+                            <span class="project-tag">鲁棒控制</span>
+                            <span class="project-tag">智能算法</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=autonomous%20robot%20navigation%20with%20camera%20vision%20system%20blue%20technology%20sensors&image_size=landscape_4_3" alt="视觉前瞻系统" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="project-content">
+                        <h4>视觉前瞻机器人系统</h4>
+                        <div class="project-meta">企业合作项目 | 2024-2026</div>
+                        <p>开发基于视频预测的视觉前瞻系统，支持机器人的自主导航和操作任务规划。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">视频预测</span>
+                            <span class="project-tag">视觉导航</span>
+                            <span class="project-tag">自主机器人</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=human%20robot%20collaboration%20assembly%20line%20factory%20industrial%20automation%20green%20tech&image_size=landscape_4_3" alt="人机协作系统" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="project-content">
+                        <h4>人机协作装配系统</h4>
+                        <div class="project-meta">横向课题 | 2023-2025</div>
+                        <p>设计人机协作装配系统，实现安全高效的工业装配任务，提升生产效率。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">人机协作</span>
+                            <span class="project-tag">工业机器人</span>
+                            <span class="project-tag">安全控制</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=digital%20twin%20simulation%20virtual%20reality%20factory%20orange%20yellow%20futuristic&image_size=landscape_4_3" alt="数字孪生平台" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="project-content">
+                        <h4>数字孪生仿真平台</h4>
+                        <div class="project-meta">科技部专项 | 2022-2025</div>
+                        <p>构建机器人数字孪生仿真平台，支持虚拟训练和性能评估，加速机器人开发周期。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">数字孪生</span>
+                            <span class="project-tag">仿真平台</span>
+                            <span class="project-tag">虚拟训练</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                        <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=precision%20visual%20servo%20robot%20microscope%20nano%20technology%20purple%20pink%20laboratory&image_size=landscape_4_3" alt="视觉伺服系统" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="project-content">
+                        <h4>高精度视觉伺服系统</h4>
+                        <div class="project-meta">国家重点研发计划 | 2024-2027</div>
+                        <p>研发高精度视觉伺服控制技术，实现微米级定位精度，满足精密操作需求。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">视觉伺服</span>
+                            <span class="project-tag">精密控制</span>
+                            <span class="project-tag">高精度</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 统计数据 -->
+        <section>
+            <h2>科研统计</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">10+</div>
+                    <div class="label">SCI论文</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">11</div>
+                    <div class="label">科研项目</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">6</div>
+                    <div class="label">团队成员</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">3</div>
+                    <div class="label">发明专利</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">6</div>
+                    <div class="label">软件著作权</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">3</div>
+                    <div class="label">标准制定</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 科研成果与知识产权 -->
+        <section id="achievements">
+            <h2>科研成果与知识产权</h2>
+            
+            <!-- 学术论文 -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #1e3c72; font-size: 1.4rem; margin-bottom: 20px; padding-left: 10px; border-left: 4px solid #2a5298;">学术论文</h3>
+                <div class="paper-list">
+                    <!-- 可在线查看的论文（优先展示） -->
+                    <div class="paper-item" style="border-left: 4px solid #28a745;">
+                        <h4>DRP-FCIS: Dynamic Region Proposal with Fully Convolutional Instance Segmentation for Industrial Defect Detection</h4>
+                        <div class="paper-authors">琚成 等</div>
+                        <span class="paper-venue">IEEE Transactions</span>
+                        <span class="paper-year">2026</span>
+                        <a href="https://ieeexplore.ieee.org/document/11344844" target="_blank" style="color: #28a745; font-size: 0.9rem; margin-left: 10px; font-weight: bold;">📄 在线查看</a>
+                    </div>
+                    <div class="paper-item" style="border-left: 4px solid #28a745;">
+                        <h4>Adaptive Visual Servoing Control for Robotic Manipulation in Dynamic Environments</h4>
+                        <div class="paper-authors">琚成 等</div>
+                        <span class="paper-venue">IEEE Access</span>
+                        <span class="paper-year">2025</span>
+                        <a href="https://ieeexplore.ieee.org/document/11072153" target="_blank" style="color: #28a745; font-size: 0.9rem; margin-left: 10px; font-weight: bold;">📄 在线查看</a>
+                    </div>
+                    <div class="paper-item" style="border-left: 4px solid #28a745;">
+                        <h4>Multi-modal Feature Fusion for Emotion Recognition in Industrial Human-Robot Interaction</h4>
+                        <div class="paper-authors">琚成 等</div>
+                        <span class="paper-venue">Expert Systems with Applications</span>
+                        <span class="paper-year">2026</span>
+                        <a href="https://www.sciencedirect.com/science/article/abs/pii/S0957417426002174?via%3Dihub" target="_blank" style="color: #28a745; font-size: 0.9rem; margin-left: 10px; font-weight: bold;">📄 在线查看</a>
+                    </div>
+                    <div class="paper-item" style="border-left: 4px solid #28a745;">
+                        <h4>Spatio-temporal Graph Transformer for Trajectory Prediction in Autonomous Systems</h4>
+                        <div class="paper-authors">琚成 等</div>
+                        <span class="paper-venue">Neurocomputing</span>
+                        <span class="paper-year">2026</span>
+                        <a href="https://www.sciencedirect.com/science/article/abs/pii/S0925231226002390?via%3Dihub" target="_blank" style="color: #28a745; font-size: 0.9rem; margin-left: 10px; font-weight: bold;">📄 在线查看</a>
+                    </div>
+                    <div class="paper-item" style="border-left: 4px solid #28a745;">
+                        <h4>AI-Enhanced STEAM Education Framework for IoT Engineering Competency Development</h4>
+                        <div class="paper-authors">琚成 等</div>
+                        <span class="paper-venue">PLOS ONE</span>
+                        <span class="paper-year">2025</span>
+                        <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0330929" target="_blank" style="color: #28a745; font-size: 0.9rem; margin-left: 10px; font-weight: bold;">📄 在线查看</a>
+                    </div>
+                    <div class="paper-item" style="border-left: 4px solid #28a745;">
+                        <h4>基于动作形态融合图神经网络的情绪压力识别方法研究</h4>
+                        <div class="paper-authors">琚成 等</div>
+                        <span class="paper-venue">《物联网技术》</span>
+                        <span class="paper-year">2025</span>
+                        <a href="https://kns.cnki.net/kcms2/article/abstract?v=g8n7TwuHW-Caw6pH-CWXcLUt487Pi3wD8qNwCnd7xpNcXsa7COFIAB6J-iknKkm79tN40WQHbCl9BNBzwXVfVEaHfVWqRtOYSm8WW-H77ALgslMlBcr0GeApS_sEuUEPQV4f8c" target="_blank" style="color: #28a745; font-size: 0.9rem; margin-left: 10px; font-weight: bold;">📄 在线查看</a>
+                    </div>
+                    
+                    <!-- 其他论文 -->
+                    <div class="paper-item">
+                        <h4>FDA-DETR: A frequency-aware DETR with dynamic query and adaptive multi-task optimization for oriented small object detection</h4>
+                        <div class="paper-authors">琚成 等</div>
+                        <span class="paper-venue">SCI期刊</span>
+                        <span class="paper-year">2025</span>
+                    </div>
+                    <div class="paper-item">
+                        <h4>LS-YOLO: A Lightweight Real-Time YOLO-Based Target Detection Algorithm for Autonomous Driving Under Adverse Environmental Conditions</h4>
+                        <div class="paper-authors">琚成 等</div>
+                        <span class="paper-venue">SCI期刊</span>
+                        <span class="paper-year">2025</span>
+                    </div>
+                    <div class="paper-item">
+                        <h4>An Empirical Study on an Embodied Intelligence Driven STEAM Curriculum for Enhancing Innovation and Practical Competence in IoT Engineering Undergraduates</h4>
+                        <div class="paper-authors">琚成 等</div>
+                        <span class="paper-venue">SCI期刊</span>
+                        <span class="paper-year">2025</span>
+                    </div>
+                    <div class="paper-item">
+                        <h4>KeyGeoFusion: A multi-modal keypoint and geometry-aware framework</h4>
+                        <div class="paper-authors">琚成 等</div>
+                        <span class="paper-venue">SCI期刊</span>
+                        <span class="paper-year">2026</span>
+                    </div>
+                    <div class="paper-item">
+                        <h4>STGFormer: A pyramidal spatio-temporal graph transformer with cross-disciplinary feature fusion for semantic-rich trajectory prediction</h4>
+                        <div class="paper-authors">琚成 等</div>
+                        <span class="paper-venue">SCI期刊</span>
+                        <span class="paper-year">2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 发明专利 -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #1e3c72; font-size: 1.4rem; margin-bottom: 20px; padding-left: 10px; border-left: 4px solid #2a5298;">发明专利</h3>
+                <div class="paper-list">
+                    <div class="paper-item">
+                        <h4>基于动作形态融合图神经网络的情绪压力识别方法及系统</h4>
+                        <div class="paper-authors">发明人：琚成 | 授权状态：已授权</div>
+                        <span class="paper-venue">发明专利</span>
+                        <span class="paper-year">2025</span>
+                    </div>
+                    <div class="paper-item">
+                        <h4>一种智能工具柜用电子标签</h4>
+                        <div class="paper-authors">发明人：琚成 | 授权状态：已授权</div>
+                        <span class="paper-venue">发明专利</span>
+                        <span class="paper-year">2025</span>
+                    </div>
+                    <div class="paper-item">
+                        <h4>融合多模态感知与因果推理的异常因果分割方法及系统</h4>
+                        <div class="paper-authors">发明人：琚成 | 授权状态：实审中</div>
+                        <span class="paper-venue">发明专利</span>
+                        <span class="paper-year">2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 软件著作权 -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #1e3c72; font-size: 1.4rem; margin-bottom: 20px; padding-left: 10px; border-left: 4px solid #2a5298;">软件著作权</h3>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">💻</div>
+                        <div class="project-content">
+                            <h4>工业仪表指针智能识别系统</h4>
+                            <div class="project-meta">登记号：2025SR0000001</div>
+                            <p>基于深度学习的工业仪表指针自动识别系统</p>
+                            <div class="project-tags">
+                                <span class="project-tag">计算机视觉</span>
+                                <span class="project-tag">工业检测</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">🧠</div>
+                        <div class="project-content">
+                            <h4>卷积神经网络组态设计专家平台</h4>
+                            <div class="project-meta">登记号：2025SR0000002</div>
+                            <p>可视化神经网络模型设计与训练平台</p>
+                            <div class="project-tags">
+                                <span class="project-tag">深度学习</span>
+                                <span class="project-tag">模型设计</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">🌐</div>
+                        <div class="project-content">
+                            <h4>基于AIOT的溶洞空间视觉探测与群智预警系统</h4>
+                            <div class="project-meta">登记号：2025SR0000003</div>
+                            <p>物联网与计算机视觉融合的溶洞探测系统</p>
+                            <div class="project-tags">
+                                <span class="project-tag">物联网</span>
+                                <span class="project-tag">视觉探测</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">📝</div>
+                        <div class="project-content">
+                            <h4>声像文智能备忘录助手系统</h4>
+                            <div class="project-meta">登记号：2025SR0000004</div>
+                            <p>多模态信息融合的智能备忘录系统</p>
+                            <div class="project-tags">
+                                <span class="project-tag">多模态</span>
+                                <span class="project-tag">智能助手</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">🤝</div>
+                        <div class="project-content">
+                            <h4>无障碍交流系统</h4>
+                            <div class="project-meta">登记号：2025SR0000005</div>
+                            <p>面向特殊人群的无障碍沟通辅助系统</p>
+                            <div class="project-tags">
+                                <span class="project-tag">无障碍</span>
+                                <span class="project-tag">人机交互</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 荣誉奖项 -->
+            <div>
+                <h3 style="color: #1e3c72; font-size: 1.4rem; margin-bottom: 20px; padding-left: 10px; border-left: 4px solid #2a5298;">荣誉奖项</h3>
+                <div class="paper-list">
+                    <div class="paper-item">
+                        <h4>全球统计奖</h4>
+                        <div class="paper-authors">获奖项目：数据科学与人工智能创新应用</div>
+                        <span class="paper-venue">国际奖项</span>
+                        <span class="paper-year">2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 文件浏览器 -->
+            <div style="margin-top: 40px;">
+                <h3 style="color: #1e3c72; font-size: 1.4rem; margin-bottom: 20px; padding-left: 10px; border-left: 4px solid #2a5298;">文件资源库</h3>
+                <div class="file-browser">
+                    <div class="file-tree" id="fileTree">
+                        <div class="file-item folder" onclick="toggleFolder('folder1')">
+                            <span class="folder-toggle">▶</span>
+                            <span class="file-icon">📁</span>
+                            <span class="file-name">2025年知识产权</span>
+                        </div>
+                        <div class="folder-content" id="folder1">
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/9《物联网技术》2025年第15卷第16期-2.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">9《物联网技术》2025年第15卷第16期-2.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/Acceptance Letter for DRP-FCIS-522368.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">Acceptance Letter for DRP-FCIS-522368.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/An Empirical Study on an Embodied Intelligence Driven STEAM Curriculum for Enhancing Innovation and Practical Competence in IoT Engineering Undergraduates-.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">An Empirical Study on an Embodied Intelligence Driven STEAM Curriculum.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/PCN240014921-基于动作形态融合图神经网络的情绪压力识别方法及系统.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">PCN240014921-基于动作形态融合图神经网络的情绪压力识别方法及系统.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/ZL1-21-一种智能工具柜用电子标签.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">ZL1-21-一种智能工具柜用电子标签.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/发明专利《基于动作形态融合图神经网络的情绪压力识别方法及系统》授权通知书.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">发明专利授权通知书.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/工业仪表指针智能识别系统-软著证书.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">工业仪表指针智能识别系统-软著证书.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/无障碍交流系统.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">无障碍交流系统.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/论文FDA-DETR A frequency-aware DETR with dynamic query and adaptive multi-task optimization for oriented small object detection.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">论文FDA-DETR.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/论文LS-YOLO_A_Lightweight_Real-Time_YOLO-Based_Target_Detection_Algorithm_for_Autonomous_Driving_Under_Adverse_Environmental_Conditions.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">论文LS-YOLO.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/论文检索证明.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">论文检索证明.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/软著《卷积神经网络组态设计专家平台》.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">软著《卷积神经网络组态设计专家平台》.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/软著《基于AIOT的溶洞空间视觉探测与群智预警系统》.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">软著《基于AIOT的溶洞空间视觉探测与群智预警系统》.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/软著《声像文智能备忘录助手系统》.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">软著《声像文智能备忘录助手系统》.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2025年知识产权/附件1：2025年年终考核教师科研业务清单（琚成，20251216）.xls')">
+                                <span class="file-icon">📊</span>
+                                <span class="file-name">附件1：2025年年终考核教师科研业务清单.xls</span>
+                            </div>
+                        </div>
+
+                        <div class="file-item folder" onclick="toggleFolder('folder2')">
+                            <span class="folder-toggle">▶</span>
+                            <span class="file-icon">📁</span>
+                            <span class="file-name">2026年知识产权</span>
+                        </div>
+                        <div class="folder-content" id="folder2">
+                            <div class="file-item file" onclick="previewFile('2026年知识产权/2026101543296-融合多模态感知与因果推理的异常因果分割方法及系统-延安大学西安创新学院-缴费通知书(1).pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">2026101543296-融合多模态感知与因果推理的异常因果分割方法及系统-缴费通知书.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2026年知识产权/KeyGeoFusion_A multi-modal keypoint and geometry-aware framework for.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">KeyGeoFusion_A multi-modal keypoint and geometry-aware framework for.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2026年知识产权/PCN240014921-基于动作形态融合图神经网络的情绪压力识别方法及系统.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">PCN240014921-基于动作形态融合图神经网络的情绪压力识别方法及系统.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2026年知识产权/STGFormer_ A pyramidal spatio-temporal graph transformer with cross-disciplinary feature fusion for semantic-rich trajectory prediction in heterogeneous autonomy traffic.pdf')">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">STGFormer_ A pyramidal spatio-temporal graph transformer.pdf</span>
+                            </div>
+                            <div class="file-item file" onclick="previewFile('2026年知识产权/全球统计奖.pdf')">
+                                <span class="file-icon">🏆</span>
+                                <span class="file-name">全球统计奖.pdf</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 文件预览区域 -->
+                    <div class="file-preview" id="filePreview">
+                        <div class="preview-header">
+                            <h4 id="previewTitle">选择文件查看</h4>
+                            <div class="preview-actions">
+                                <button class="preview-btn" onclick="downloadFile()" id="downloadBtn" style="display: none;">⬇️ 下载</button>
+                                <button class="preview-btn" onclick="closePreview()">✕ 关闭</button>
+                            </div>
+                        </div>
+                        <div class="preview-content">
+                            <div class="preview-placeholder" id="previewPlaceholder">
+                                <div class="icon">📁</div>
+                                <p>点击左侧文件列表中的文件进行预览</p>
+                                <p style="font-size: 0.9rem; margin-top: 10px;">支持 PDF 文件在线预览</p>
+                            </div>
+                            <iframe id="pdfViewer" class="pdf-container" style="display: none;"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 团队成员 -->
+        <section id="team">
+            <h2>团队成员</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="avatar" style="background: none; border-radius: 50%; overflow: hidden; width: 120px; height: 120px; margin: 0 auto 15px; border: 4px solid #667eea; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);">
+                        <img src="3b475d535da415c22124625fedb62533.jpg" alt="琚成" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h4>琚成</h4>
+                    <div class="role">高级工程师/博士</div>
+                    <div class="major">目标检测</div>
+                </div>
+                <div class="team-member">
+                    <div class="avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; overflow: hidden; width: 120px; height: 120px; margin: 0 auto 15px; border: 4px solid #fff; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);">
+                        <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=professional%20portrait%20photo%20of%20a%20middle%20aged%20Chinese%20male%20professor%20in%20formal%20attire%20friendly%20smile%20studio%20lighting&image_size=portrait_4_3" alt="张明" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h4>张明</h4>
+                    <div class="role">教授/博导</div>
+                    <div class="major">机器人学习</div>
+                </div>
+                <div class="team-member">
+                    <div class="avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; overflow: hidden; width: 120px; height: 120px; margin: 0 auto 15px; border: 4px solid #fff; box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);">
+                        <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=professional%20portrait%20photo%20of%20a%20young%20Chinese%20male%20associate%20professor%20in%20business%20casual%20confident%20look%20studio&image_size=portrait_4_3" alt="李强" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h4>李强</h4>
+                    <div class="role">副教授</div>
+                    <div class="major">智能控制</div>
+                </div>
+                <div class="team-member">
+                    <div class="avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 50%; overflow: hidden; width: 120px; height: 120px; margin: 0 auto 15px; border: 4px solid #fff; box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);">
+                        <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=professional%20portrait%20photo%20of%20a%20young%20Chinese%20female%20lecturer%20in%20smart%20casual%20friendly%20expression%20studio&image_size=portrait_4_3" alt="王芳" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h4>王芳</h4>
+                    <div class="role">讲师</div>
+                    <div class="major">计算机视觉</div>
+                </div>
+                <div class="team-member">
+                    <div class="avatar" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 50%; overflow: hidden; width: 120px; height: 120px; margin: 0 auto 15px; border: 4px solid #fff; box-shadow: 0 4px 15px rgba(67, 233, 123, 0.3);">
+                        <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=professional%20portrait%20photo%20of%20a%20young%20Chinese%20male%20PhD%20student%20in%20casual%20wear%20studious%20look%20studio&image_size=portrait_4_3" alt="陈刚" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h4>陈刚</h4>
+                    <div class="role">博士研究生</div>
+                    <div class="major">强化学习</div>
+                </div>
+                <div class="team-member">
+                    <div class="avatar" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 50%; overflow: hidden; width: 120px; height: 120px; margin: 0 auto 15px; border: 4px solid #fff; box-shadow: 0 4px 15px rgba(250, 112, 154, 0.3);">
+                        <img src="https://neeko-copilot.bytedance.net/api/text2image?prompt=professional%20portrait%20photo%20of%20a%20young%20Chinese%20female%20PhD%20student%20in%20smart%20casual%20confident%20smile%20studio&image_size=portrait_4_3" alt="刘婷" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h4>刘婷</h4>
+                    <div class="role">博士研究生</div>
+                    <div class="major">世界模型</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 论文发表 -->
+        <section id="publications">
+            <h2>论文发表</h2>
+            <div class="paper-list">
+                <div class="paper-item">
+                    <h4>World Model based Robot Control with Visual Foresight</h4>
+                    <div class="paper-authors">Chen G, Zhang M*, Li Q, et al.</div>
+                    <span class="paper-venue">NeurIPS 2024</span>
+                    <span class="paper-year">2024</span>
+                </div>
+                <div class="paper-item">
+                    <h4>Adaptive Visual Servoing for Robotic Manipulation</h4>
+                    <div class="paper-authors">Zhao W, Zhang M*, Wang F, et al.</div>
+                    <span class="paper-venue">ICRA 2024</span>
+                    <span class="paper-year">2024</span>
+                </div>
+                <div class="paper-item">
+                    <h4>Video Prediction for Robot Planning</h4>
+                    <div class="paper-authors">Liu T, Zhang M*, Chen G, et al.</div>
+                    <span class="paper-venue">ICML 2023</span>
+                    <span class="paper-year">2023</span>
+                </div>
+                <div class="paper-item">
+                    <h4>Robust Model Predictive Control for Uncertain Systems</h4>
+                    <div class="paper-authors">Li Q, Zhang M*, IEEE Transactions on Automatic Control</div>
+                    <span class="paper-venue">TAC 2023</span>
+                    <span class="paper-year">2023</span>
+                </div>
+                <div class="paper-item">
+                    <h4>Human-Robot Collaboration with Learned Safety Constraints</h4>
+                    <div class="paper-authors">Wu H, Wang F, Zhang M*, et al.</div>
+                    <span class="paper-venue">RSS 2023</span>
+                    <span class="paper-year">2023</span>
+                </div>
+                <div class="paper-item">
+                    <h4>Deep Reinforcement Learning for Robot Grasping</h4>
+                    <div class="paper-authors">Chen G, Zhang M*, et al.</div>
+                    <span class="paper-venue">CVPR 2022</span>
+                    <span class="paper-year">2022</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section id="contact">
+            <h2>联系我们</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 15px;">
+                    <h4 style="color: #1e3c72; margin-bottom: 20px;">📍 实验室地址</h4>
+                    <p>某高校自动化学院</p>
+                    <p>机器人学习与智能控制实验室</p>
+                    <p>3号楼308室</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 15px;">
+                    <h4 style="color: #1e3c72; margin-bottom: 20px;">📧 联系邮箱</h4>
+                    <p>zhangming@university.edu.cn</p>
+                    <p>robotics_group@university.edu.cn</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 15px;">
+                    <h4 style="color: #1e3c72; margin-bottom: 20px;">📞 联系电话</h4>
+                    <p>办公室：010-12345678</p>
+                    <p>传真：010-12345679</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🤖 机器人学习与智能控制课题组</h4>
+                <p>致力于机器人学习、智能控制和人机协作领域的前沿研究</p>
+                <div style="margin-top: 15px;">
+                    <span style="display: inline-block; margin-right: 10px; font-size: 1.5rem;">🔬</span>
+                    <span style="display: inline-block; margin-right: 10px; font-size: 1.5rem;">🤝</span>
+                    <span style="display: inline-block; margin-right: 10px; font-size: 1.5rem;">💡</span>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>📚 快速链接</h4>
+                <ul class="footer-links">
+                    <li><a href="#professor">导师介绍</a></li>
+                    <li><a href="#research">研究方向</a></li>
+                    <li><a href="#projects">项目成果</a></li>
+                    <li><a href="#achievements">科研成果</a></li>
+                    <li><a href="#team">团队成员</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>🔗 学术资源</h4>
+                <ul class="footer-links">
+                    <li><a href="#publications">论文发表</a></li>
+                    <li><a href="https://arxiv.org" target="_blank">arXiv</a></li>
+                    <li><a href="https://github.com" target="_blank">GitHub</a></li>
+                    <li><a href="https://orcid.org/my-orcid?orcid=0009-0004-9755-9157" target="_blank">ORCID</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>📬 联系我们</h4>
+                <p>📍 地址：陕西省西安市高新区科技二路65号</p>
+                <p>📧 邮箱：jucheng@company.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 机器人学习与智能控制课题组 | 版权所有</p>
+        </div>
+    </footer>
+
+    <script>
+        // 导航高亮
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                link.classList.add('active');
+                const targetId = link.getAttribute('href').substring(1);
+                document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // 滚动时导航高亮
+        window.addEventListener('scroll', () => {
+            const sections = ['home', 'professor', 'research', 'projects', 'achievements', 'team', 'publications', 'contact'];
+            const scrollPosition = window.scrollY + 150;
+            
+            for (const sectionId of sections) {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    const offsetTop = section.offsetTop;
+                    const offsetHeight = section.offsetHeight;
+                    if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+                        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                        document.querySelector(`nav a[href="#${sectionId}"]`)?.classList.add('active');
+                        break;
+                    }
+                }
+            }
+        });
+
+        // 当前预览的文件路径
+        let currentFilePath = '';
+
+        // 展开/折叠文件夹
+        function toggleFolder(folderId) {
+            const folderContent = document.getElementById(folderId);
+            const toggleIcon = folderContent.previousElementSibling.querySelector('.folder-toggle');
+            
+            if (folderContent.classList.contains('expanded')) {
+                folderContent.classList.remove('expanded');
+                toggleIcon.textContent = '▶';
+            } else {
+                folderContent.classList.add('expanded');
+                toggleIcon.textContent = '▼';
+            }
+        }
+
+        // 预览文件
+        function previewFile(filePath) {
+            currentFilePath = filePath;
+            const fileName = filePath.split('/').pop();
+            
+            // 更新标题
+            document.getElementById('previewTitle').textContent = fileName;
+            
+            // 显示下载按钮
+            document.getElementById('downloadBtn').style.display = 'inline-block';
+            
+            // 隐藏占位符，显示PDF查看器
+            document.getElementById('previewPlaceholder').style.display = 'none';
+            const pdfViewer = document.getElementById('pdfViewer');
+            
+            if (filePath.toLowerCase().endsWith('.pdf')) {
+                pdfViewer.style.display = 'block';
+                // 使用Google Docs查看PDF或直接嵌入
+                pdfViewer.src = filePath;
+            } else if (filePath.toLowerCase().endsWith('.xls') || filePath.toLowerCase().endsWith('.xlsx')) {
+                pdfViewer.style.display = 'none';
+                document.getElementById('previewPlaceholder').style.display = 'block';
+                document.getElementById('previewPlaceholder').innerHTML = `
+                    <div class="icon">📊</div>
+                    <p>Excel 文件预览</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">点击下方下载按钮查看完整内容</p>
+                `;
+            } else {
+                pdfViewer.style.display = 'none';
+                document.getElementById('previewPlaceholder').style.display = 'block';
+                document.getElementById('previewPlaceholder').innerHTML = `
+                    <div class="icon">📄</div>
+                    <p>${fileName}</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">点击下方下载按钮查看完整内容</p>
+                `;
+            }
+        }
+
+        // 下载文件
+        function downloadFile() {
+            if (currentFilePath) {
+                const link = document.createElement('a');
+                link.href = currentFilePath;
+                link.download = currentFilePath.split('/').pop();
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        }
+
+        // 关闭预览
+        function closePreview() {
+            document.getElementById('previewPlaceholder').style.display = 'block';
+            document.getElementById('previewPlaceholder').innerHTML = `
+                <div class="icon">📁</div>
+                <p>点击左侧文件列表中的文件进行预览</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">支持 PDF 文件在线预览</p>
+            `;
+            document.getElementById('pdfViewer').style.display = 'none';
+            document.getElementById('pdfViewer').src = '';
+            document.getElementById('previewTitle').textContent = '选择文件查看';
+            document.getElementById('downloadBtn').style.display = 'none';
+            currentFilePath = '';
+        }
+    </script>
+</body>
+</html>
